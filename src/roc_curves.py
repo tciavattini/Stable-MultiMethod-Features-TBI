@@ -1,16 +1,3 @@
-"""
-plot_roc_curves.py
-==================
-Generate per-classifier ROC curves with 95% confidence bands
-using the 22 stable features and 10×10 Repeated Stratified K-Fold CV.
-
-Produces a 3-panel figure (Linear SVM, k-NN, Decision Tree) matching
-the publication-ready style.
-
-Usage:
-    python plot_roc_curves.py
-"""
-
 import os
 import csv
 import warnings
