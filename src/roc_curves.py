@@ -1,3 +1,7 @@
+"""
+Figure 4 — Main text.
+"""
+
 import os
 import csv
 import warnings
