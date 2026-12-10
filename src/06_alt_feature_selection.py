@@ -37,7 +37,7 @@ warnings.filterwarnings("ignore", category=ConvergenceWarning)
 # ============================================================
 SCRIPT_DIR = Path(__file__).resolve().parent
 DATA_DIR = (SCRIPT_DIR / "../data").resolve()
-DATASET_DIR = (SCRIPT_DIR / "../data").resolve()
+DATASET_DIR = (SCRIPT_DIR / "../dataset").resolve()
 OUT_ROOT = (SCRIPT_DIR / "../results/alternative_feature_selection").resolve()
 
 R = 100             # resampling iterations (same as stability_top30.py)

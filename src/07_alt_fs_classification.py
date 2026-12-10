@@ -38,7 +38,7 @@ warnings.filterwarnings("ignore", category=ConvergenceWarning)
 # ============================================================
 SCRIPT_DIR = Path(__file__).resolve().parent
 DATA_DIR = (SCRIPT_DIR / "../data").resolve()
-DATASET_DIR = (SCRIPT_DIR / "../data").resolve()
+DATASET_DIR = (SCRIPT_DIR / "../dataset").resolve()
 ALT_FS_DIR = (SCRIPT_DIR / "../results/alternative_feature_selection").resolve()
 VENDROW_DIR = (SCRIPT_DIR / "../results/stability_analysis").resolve()
 

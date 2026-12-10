@@ -16,7 +16,7 @@ CORR_CSV         = Path("../results/multi_feature_evaluation/selected_features_c
 DATASET_CSV      = Path("../data/dataset.csv")
 LABELS_CSV       = Path("../data/labels.csv")
 FEATURE_NAMES_CSV = Path("../data/feature_names.csv")
-STABLE_CSV       = Path("../results_fe/stability_top30_exp14/stable_top_features.csv")
+STABLE_CSV       = Path("../results/stability_analysis/stable_top_features.csv")
 OUT_DIR          = Path("figures")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 

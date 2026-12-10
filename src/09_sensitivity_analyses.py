@@ -48,7 +48,7 @@ CONFIG = {
     # Input paths — same as 4_multifeature.py
     'data_dir': (SCRIPT_DIR / '../data').resolve(),
     'feature_names_path': (SCRIPT_DIR / '../data/feature_names.csv').resolve(),
-    'continuous_cols_path': (SCRIPT_DIR / '../data/continuous_cols.txt').resolve(),
+    'continuous_cols_path': (SCRIPT_DIR / '../dataset/continuous_cols.txt').resolve(),
     'output_dir': (SCRIPT_DIR / '../results/sensitivity_analyses/').resolve(),
 
     # Stability results directory (contains per-seed selection counts)
@@ -58,7 +58,7 @@ CONFIG = {
     'df_binary_path': (SCRIPT_DIR / '../results/patient_classification/df_binary_percentile.pkl').resolve(),
 
     # Engineered dataframe (contains full feature set with missingness info)
-    'df_ready_path': (SCRIPT_DIR / '../data/df_ready.pkl').resolve(),
+    'df_ready_path': (SCRIPT_DIR / '../dataset/df_ready.pkl').resolve(),
 
     # CV settings — MUST match 4_multifeature.py
     'n_folds': 10,

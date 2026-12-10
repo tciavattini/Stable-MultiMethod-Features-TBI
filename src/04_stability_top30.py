@@ -293,7 +293,7 @@ def main():
     feature_names_path = (SCRIPT_DIR / "../data/feature_names.csv").resolve()
     names = pd.read_csv(feature_names_path)["feature_name"].astype(str).tolist()
 
-    out_root = (SCRIPT_DIR / "../results_fe/stability_top30_exp14").resolve()
+    out_root = (SCRIPT_DIR / "../results/stability_analysis").resolve()
     out_root.mkdir(parents=True, exist_ok=True)
 
     # Containers
@@ -407,7 +407,7 @@ def main():
     print(f"   KNN: k={params['knn'].split(',')[0]}")
     print(f"   Net: lr={params['net'].split(',')[0]}")
     
-    out_root_fixed = (SCRIPT_DIR / "../results_fe/stability_top30_fixed_hp").resolve()
+    out_root_fixed = (SCRIPT_DIR / "../results/stability_analysis_fixed_hp").resolve()
     out_root_fixed.mkdir(parents=True, exist_ok=True)
     
     # Containers for fixed HP run

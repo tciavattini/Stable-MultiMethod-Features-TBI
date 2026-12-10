@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article and this repository."
+title: "Stable-MultiMethod-Features-TBI: code and data for 'Baseline predictors of treatment response in tick-borne illness: a stability-aware machine learning analysis'"
+version: 2.0.0
+license: MIT
+repository-code: "https://github.com/tciavattini/Stable-MultiMethod-Features-TBI"
+authors:
+  - family-names: Ciavattini
+    given-names: Teresa
+    affiliation: "Université de Technologie de Compiègne, Costech Laboratory, Compiègne, France"
+  - family-names: Shawky
+    given-names: Marc
+    affiliation: "Université de Technologie de Compiègne, Costech Laboratory, Compiègne, France"
+  - family-names: Padiolleau-Lefèvre
+    given-names: Séverine
+    affiliation: "Université de Technologie de Compiègne, CNRS UMR 7025, Génie Enzymatique et Cellulaire (GEC), Compiègne, France"
+  - family-names: De Vuyst
+    given-names: Florian
+    affiliation: "Université de Technologie de Compiègne, CNRS UMR 7338, Laboratory of Biomechanics and Bioengineering, Compiègne, France"
+  - family-names: Avramovic
+    given-names: Gordana
+    affiliation: "Department of Infectious Diseases, Catherine McAuley Education and Research Centre, Mater Misericordiae University Hospital, Dublin, Ireland"
+  - family-names: Lambert
+    given-names: John Shearer
+    affiliation: "Department of Infectious Diseases, Catherine McAuley Education and Research Centre, Mater Misericordiae University Hospital, Dublin, Ireland"
+keywords:
+  - Lyme disease
+  - tick-borne infections
+  - treatment response
+  - feature selection stability
+  - nested cross-validation
+  - regression to the mean

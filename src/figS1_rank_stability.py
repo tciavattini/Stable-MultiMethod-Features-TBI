@@ -1,5 +1,11 @@
 """
-Supplementary Figure S1.
+Supplementary Figure S1 - feature selection stability across the 100 resampling iterations.
+
+Usage (from src/):
+    python figS1_rank_stability.py [run_folder]
+run_folder = output folder of 04_stability_top30.py (default ../results/stability_analysis,
+the main run shown in Supplementary Figure S1).
+Output: figures/suppfig_rank_stability_bigger.pdf / .png (300 dpi)
 """
 
 import numpy as np
@@ -26,7 +32,8 @@ plt.rcParams.update({
 })
 
 # ── paths ─────────────────────────────────────────────────────────────────────
-OUT_ROOT    = Path("../results_fe/stability_top30_exp14")
+import sys
+OUT_ROOT    = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("../results/stability_analysis")
 STABLE_CSV  = OUT_ROOT / "stable_top_features.csv"
 OUT_DIR     = Path("figures")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -52,6 +59,7 @@ DOMAIN_MAP = {
     "Q40Vision":                    "Symptom",
     "CD8%":                         "Immunological",
     "Q14_Impact_symp_employment":   "Demographic",
+    "Other_empl":                   "Demographic",
     "age":                          "Demographic",
     "CD3%":                         "Immunological",
     "Q12_trt_care_rate":            "Treatment",
@@ -83,6 +91,7 @@ LABEL_MAP = {
     "Q40Vision":                    "Visual disturbances",
     "CD8%":                         "CD8⁺ T cells (%)",
     "Q14_Impact_symp_employment":   "Other employment status",
+    "Other_empl":                   "Other employment status",
     "age":                          "Age",
     "CD3%":                         "CD3⁺ T cells (%)",
     "Q12_trt_care_rate":            "Treatment received rate",
@@ -91,6 +100,29 @@ LABEL_MAP = {
     "Q55_alternative_trt_success":  "Alt. treatment success",
     "BaB M IgG":                    "Babesia microti IgG",
 }
+
+
+# ── helper: panel C labels without overlap ───────────────────────────────────
+def annotate_without_overlap(ax, freqs, ranks, labels, min_freq=0.95, x_text=1.06, fontsize=9, gap=2.2):
+    """Labels of features with frequency >= min_freq, placed in a column at x = x_text.
+    Each label stays as close as possible to the height of its point; labels closer than
+    `gap` rank units are pushed apart. A thin leader line joins label and point."""
+    ax.set_xticks([0.70, 0.80, 0.90, 1.00])
+    ax.spines["bottom"].set_bounds(0.66, 1.02)
+    idx = [i for i in np.argsort(ranks) if freqs[i] >= min_freq]
+    if not idx:
+        return
+    r = np.asarray(ranks, float)
+    y = [r[i] for i in idx]
+    for k in range(1, len(y)):                       # push down labels that are too close
+        y[k] = max(y[k], y[k - 1] + gap)
+    lo = r.min()
+    if y[0] < lo:                                     # keep the column inside the axis
+        y = [v + lo - y[0] for v in y]
+    for i, yt in zip(idx, y):
+        ax.annotate(labels[i], xy=(freqs[i], r[i]), xytext=(x_text, yt), textcoords="data",
+                    fontsize=fontsize, va="center", ha="left", color="#222222", annotation_clip=False,
+                    arrowprops=dict(arrowstyle="-", lw=0.6, color="#888888", shrinkA=0, shrinkB=3))
 
 
 # ── helper: scores → ranks (matches stability_top30.py exactly) ──────────────
@@ -213,12 +245,12 @@ labels  = [LABEL_MAP.get(n, n) for n in stable_names]
 
 
 # ── figure ────────────────────────────────────────────────────────────────────
-fig = plt.figure(figsize=(17, 6.5))
+fig = plt.figure(figsize=(19, 6.5))
 gs = gridspec.GridSpec(
     1, 3,
     figure=fig,
     wspace=0.42,
-    width_ratios=[1.1, 1.3, 1.35]
+    width_ratios=[1.1, 1.3, 1.6]
 )
 
 # ── Panel A ───────────────────────────────────────────────────────────────────
@@ -319,18 +351,8 @@ ax_c.scatter(
     zorder=3
 )
 
-# annotate top stable features
-top_mask = stable_freqs >= 0.95
-for i in np.where(top_mask)[0]:
-    ax_c.annotate(
-        labels[i],
-        xy=(stable_freqs[i], stable_ranks[i]),
-        xytext=(6, 0),
-        textcoords="offset points",
-        fontsize=9,
-        color="#222222",
-        va="center"
-    )
+# annotate top stable features (labels in a column on the right, no overlap)
+annotate_without_overlap(ax_c, stable_freqs, stable_ranks, labels)
 
 ax_c.invert_yaxis()   # lower rank = better = at top
 ax_c.set_xlabel("Selection frequency")
@@ -341,8 +363,11 @@ ax_c.set_title(
     loc="left",
     pad=10
 )
-ax_c.set_xlim(FREQ_THRESH - 0.04, 1.03)
-ax_c.grid(linestyle="--", alpha=0.3, zorder=0)
+ax_c.set_xlim(FREQ_THRESH - 0.04, 1.26)
+for v in [0.70, 0.80, 0.90, 1.00]:
+    ax_c.axvline(v, linestyle="--", color="#cccccc", lw=0.6, zorder=0)
+ax_c.grid(axis="y", linestyle="--", alpha=0.3, zorder=0)
+ax_c.set_axisbelow(True)
 ax_c.spines[["top", "right"]].set_visible(False)
 ax_c.tick_params(labelsize=11)
 

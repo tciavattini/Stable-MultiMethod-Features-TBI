@@ -1,3 +1,11 @@
+"""
+figS6_regression_to_the_mean.py - Supplementary Figure S6: baseline composite severity
+
+Input : ../results/patient_classification/df_binary_percentile.pkl
+        (02_outcome_classification.py, or 00_load_public_dataset.py from dataset/dataset.csv)
+Usage : python figS6_regression_to_the_mean.py   (from src/)
+Output: figures/suppfig_regression_to_mean.pdf
+"""
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -28,7 +36,8 @@ colors = df.loc[mask, 'y'].map({1: '#2E75B6', 0: '#C0392B'})
 ax.scatter(x, y, c=colors, alpha=0.6, edgecolors='white', linewidth=0.5)
 ax.set_xlabel('Baseline composite severity (higher = worse somatic burden)', fontsize=11)
 ax.set_ylabel('Composite improvement score', fontsize=11)
-ax.set_title(f'Pearson r = {r:.3f}, p = {p:.4f}', fontsize=11)
+p_txt = 'p < 0.001' if p < 0.001 else f'p = {p:.3f}'
+ax.set_title(f'Pearson r = {r:.2f}, {p_txt}', fontsize=11)
 ax.axhline(0, color='grey', linestyle='--', linewidth=0.5)
 
 # Legend
@@ -40,7 +49,8 @@ legend_elements = [
 ax.legend(handles=legend_elements, loc='upper left')
 
 plt.tight_layout()
+import os
+os.makedirs('figures', exist_ok=True)
 plt.savefig('figures/suppfig_regression_to_mean.pdf', dpi=300)
-plt.show()
 
-print(f"Pearson r = {r:.3f}, p = {p:.4f}")
+print(f"Pearson r = {r:.3f}, p = {p:.2e}, n = {mask.sum()}")

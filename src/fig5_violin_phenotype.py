@@ -1,5 +1,9 @@
 """
-Figure 6 — Main text.
+fig5_violin_phenotype.py - Figure 5 (main text).
+
+Inputs : ../results/additional/univariate_all/univariate_all_features.csv, ../data/ (03_prepare_data.py)
+Usage  : python fig5_violin_phenotype.py   (from src/)
+Output : figures/figure5_violin_phenotype.pdf / .png / .tiff (300 dpi)
 """
 
 import numpy as np
@@ -15,37 +19,69 @@ import csv
 
 # ── GLOBAL FONT SIZES — applied to everything automatically ──────────────────
 plt.rcParams.update({
-    "font.size":          17,    # base size for everything
-    "axes.titlesize":     18,    # panel titles
-    "axes.labelsize":     16,    # x/y axis labels
-    "xtick.labelsize":    15,    # x tick labels
-    "ytick.labelsize":    15,    # y tick labels
-    "legend.fontsize":    16,    # legend text
-    "figure.titlesize":   18,    # suptitle
+    "font.size":          17,
+    "axes.titlesize":     18,
+    "axes.labelsize":     16,
+    "xtick.labelsize":    15,
+    "ytick.labelsize":    15,
+    "legend.fontsize":    16,
+    "figure.titlesize":   18,
 })
 
 # ── paths ─────────────────────────────────────────────────────────────────────
-PHENOTYPE_CSV     = Path("../results/phenotype_stable/phenotype_stable_features.csv")
+# q-values across all 147 testable features
+#       (put the correct path to the file on your computer)
+UNIVARIATE_CSV    = Path("../results/additional/univariate_all/univariate_all_features.csv")  # 14_univariate_all_features.py
+# original phenotype file, used only for the publication names of the features
+PHENOTYPE_CSV     = Path("../results/phenotype_analysis/phenotype_stable_features.csv")  # 08_phenotype_analysis.py (optional)
 DATASET_CSV       = Path("../data/dataset.csv")
 LABELS_CSV        = Path("../data/labels.csv")
 FEATURE_NAMES_CSV = Path("../data/feature_names.csv")
 OUT_DIR           = Path("figures")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# ── load phenotype results ────────────────────────────────────────────────────
-phen = pd.read_csv(PHENOTYPE_CSV)
+# ── [NEW] features to plot: the 7 features of the original figure ────────────
+FEATURES = [
+    "T0_severe_fatigue_rate",
+    "T0_mood_rate",
+    "Q20. Swglands",
+    "num_neurological_symp",
+    "T0_muscle_pain_rate",
+    "Q27. Lighthead.",
+    "T0_symp_today_rate",
+]
+WELLBEING = {"T0_mood_rate", "T0_symp_today_rate"}      # higher = better
+FALLBACK_NAMES = {
+    "T0_severe_fatigue_rate": "Severe Fatigue Severity",
+    "T0_mood_rate":           "Mood Severity",
+    "Q20. Swglands":          "Swollen Glands",
+    "num_neurological_symp":  "Number of Neurological Symptoms",
+    "T0_muscle_pain_rate":    "Muscle Pain Severity",
+    "Q27. Lighthead.":        "Lightheadedness",
+    "T0_symp_today_rate":     "Overall Symptom Severity",
+}
 
-ALPHA = 0.05
-sig = phen[
-    (phen["q_value"] < ALPHA) &
-    (phen["cohens_d"].abs() >= 0.2)
-].copy()
-sig = sig.sort_values("q_value").reset_index(drop=True)
+# ── [NEW] load q-values across all features ──────────────────────────────────
+uni = pd.read_csv(UNIVARIATE_CSV).set_index("feature")
+missing = [f for f in FEATURES if f not in uni.index]
+if missing:
+    raise ValueError(f"Features not found in {UNIVARIATE_CSV}: {missing}")
 
-if len(sig) == 0:
-    raise ValueError("No significant features found in phenotype CSV.")
+pub_names = dict(FALLBACK_NAMES)
+if PHENOTYPE_CSV.exists():
+    phen = pd.read_csv(PHENOTYPE_CSV)
+    if "feature_publication" in phen.columns:
+        pub_names.update(dict(zip(phen["feature"], phen["feature_publication"])))
 
-print(f"Significant features to plot: {len(sig)}")
+sig = pd.DataFrame({
+    "feature":             FEATURES,
+    "feature_publication": [pub_names[f] for f in FEATURES],
+    "cohens_d":            [uni.loc[f, "cohens_d"] for f in FEATURES],
+    "q_value":             [uni.loc[f, "q_all_features"] for f in FEATURES],
+})
+sig["abs_d"] = sig["cohens_d"].abs()
+sig = sig.sort_values(["q_value", "abs_d"], ascending=[True, False]).reset_index(drop=True)
+print(sig[["feature", "cohens_d", "q_value"]])
 
 # ── load raw data ─────────────────────────────────────────────────────────────
 with open(DATASET_CSV, "r") as f:
@@ -71,21 +107,20 @@ GROUP_COLORS = {
 GROUP_LABELS = {0: "Non-responders", 1: "High responders"}
 GROUP_ORDER  = ["Non-responders", "High responders"]
 
-# ── layout: smaller figure = fonts look proportionally bigger ─────────────────
-# 2 rows × 4 cols, each panel compact so text dominates
+# ── layout ────────────────────────────────────────────────────────────────────
 N_COLS  = 4
 N_ROWS  = 2
 PANEL_W = 3.8
-PANEL_H = 5.2   # less tall
+PANEL_H = 5.2
 
 fig_w = PANEL_W * N_COLS
-fig_h = PANEL_H * N_ROWS + 3.5  # extra height for title and legend breathing room
+fig_h = PANEL_H * N_ROWS + 4.5   # [NEW] taller, for the longer titles
 
 fig = plt.figure(figsize=(fig_w, fig_h))
 
 gs = gridspec.GridSpec(
     N_ROWS, N_COLS, figure=fig,
-    hspace=0.5,
+    hspace=0.85,                     # [NEW] more space for the longer titles
     wspace=0.45,
     top=0.82, bottom=0.17,
     left=0.07, right=0.98,
@@ -97,7 +132,7 @@ for panel_idx, (_, row) in enumerate(sig.iterrows()):
     c_idx = panel_idx  % N_COLS
 
     feat_raw = row["feature"]
-    feat_pub = row.get("feature_publication", feat_raw)
+    feat_pub = row["feature_publication"]
     cohens_d = row["cohens_d"]
     q_val    = row["q_value"]
 
@@ -158,14 +193,17 @@ for panel_idx, (_, row) in enumerate(sig.iterrows()):
             zorder=5, linewidths=0,
         )
 
-    # ── axes cosmetics — rcParams handles font sizes automatically ────────────
     ax.set_xticks(positions)
     ax.set_xticklabels(["Non-resp.", "High resp."])
     ax.set_xlim(-0.6, 1.6)
     ax.spines[["top", "right"]].set_visible(False)
 
-    # ── TITLE ─────────────────────────────────────────────────────────────────
+    # ── TITLE  [NEW: asterisk if q < 0.05; note for well-being scales] ────────
     wrapped = "\n".join(textwrap.wrap(feat_pub, width=18))
+    if q_val < 0.05:
+        wrapped += "*"
+    if feat_raw in WELLBEING:
+        wrapped += "\n(higher = better)"
     ax.set_title(wrapped, fontweight="bold", pad=10, loc="center", linespacing=1.3)
 
     # ── STATS below x-axis ────────────────────────────────────────────────────
@@ -195,14 +233,16 @@ fig.legend(
     bbox_to_anchor=(0.5, 0.01),
 )
 
-# ── suptitle ─────────────────────────────────────────────────────────────────
+# ── suptitle  [NEW] ──────────────────────────────────────────────────────────
 fig.suptitle(
-    "FDR-significant stable features: distribution by response group\n"
-    "(violin = density  |  box = IQR + median  |  dots = observations)",
+    "Stable features with the largest between-group effect sizes\n"
+    "(q: FDR correction across all 147 candidate features; * q < 0.05)",
     fontweight="bold", y=0.97,
 )
 
-plt.savefig(OUT_DIR / "violin_phenotype.pdf", bbox_inches="tight")
-plt.savefig(OUT_DIR / "violin_phenotype.png", dpi=150, bbox_inches="tight")
-print("Saved: figures/violin_phenotype.pdf  +  .png")
+plt.savefig(OUT_DIR / "figure5_violin_phenotype.pdf", bbox_inches="tight")
+plt.savefig(OUT_DIR / "figure5_violin_phenotype.png", dpi=300, bbox_inches="tight")
+plt.savefig(OUT_DIR / "figure5_violin_phenotype.tiff", dpi=300, bbox_inches="tight",
+            pil_kwargs={"compression": "tiff_lzw"})
+print("Saved: figures/figure5_violin_phenotype.pdf  +  .png  +  .tiff")
 plt.close()

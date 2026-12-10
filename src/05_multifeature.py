@@ -38,7 +38,7 @@ CONFIG = {
     'stable_features_path': (SCRIPT_DIR / '../results/stability_analysis/stable_top_features.csv').resolve(),
     'data_dir': (SCRIPT_DIR / '../data').resolve(),
     'feature_names_path': (SCRIPT_DIR / '../data/feature_names.csv').resolve(),
-    'continuous_cols_path': (SCRIPT_DIR / '../data/continuous_cols.txt').resolve(),
+    'continuous_cols_path': (SCRIPT_DIR / '../dataset/continuous_cols.txt').resolve(),
     'output_dir': (SCRIPT_DIR / '../results/multifeature_classification/').resolve(),
 
     # Evaluation parameters

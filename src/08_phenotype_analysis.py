@@ -24,7 +24,7 @@ import seaborn as sns
 
 # Import data loading (adjust path if needed)
 import sys
-sys.path.insert(0, '.')
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from data_loading import get_data
 
 # ============================================================
@@ -32,7 +32,7 @@ from data_loading import get_data
 # ============================================================
 
 try:
-    feature_mapping = pd.read_csv(str(SCRIPT_DIR / "../data/feature_name_mapping.csv"))
+    feature_mapping = pd.read_csv(str(Path(__file__).resolve().parent / "../data/feature_name_mapping.csv"))
     feature_names_publication = dict(zip(
         feature_mapping['original_name'],
         feature_mapping['publication_name']

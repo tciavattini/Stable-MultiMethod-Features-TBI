@@ -13,7 +13,7 @@ import matplotlib.colors as mcolors
 from pathlib import Path
 
 # ── paths ─────────────────────────────────────────────────────────────────────
-STABLE_CSV = Path("../results_fe/stability_top30_exp14/stable_top_features.csv")
+STABLE_CSV = Path("../results/stability_analysis/stable_top_features.csv")
 OUT_DIR    = Path("figures")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 

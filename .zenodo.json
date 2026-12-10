@@ -1,0 +1,42 @@
+{
+  "title": "Stable-MultiMethod-Features-TBI: code and data for \"Baseline predictors of treatment response in tick-borne illness: a stability-aware machine learning analysis\"",
+  "upload_type": "software",
+  "description": "Analysis code and anonymised baseline data (141 patients) for the article \"Baseline predictors of treatment response in tick-borne illness: a stability-aware machine learning analysis\". Includes the stability-aware feature evaluation (100 resampling iterations, five scoring criteria, four selection approaches), nested cross-validation, baseline-severity and regression-to-the-mean analyses, and the scripts that generate the figures and tables. Code: MIT licence. Data (dataset/): CC BY-SA 4.0.",
+  "creators": [
+    {
+      "name": "Ciavattini, Teresa",
+      "affiliation": "Université de Technologie de Compiègne, Costech Laboratory, Compiègne, France"
+    },
+    {
+      "name": "Shawky, Marc",
+      "affiliation": "Université de Technologie de Compiègne, Costech Laboratory, Compiègne, France"
+    },
+    {
+      "name": "Padiolleau-Lefèvre, Séverine",
+      "affiliation": "Université de Technologie de Compiègne, CNRS UMR 7025, Génie Enzymatique et Cellulaire (GEC), Compiègne, France"
+    },
+    {
+      "name": "De Vuyst, Florian",
+      "affiliation": "Université de Technologie de Compiègne, CNRS UMR 7338, Laboratory of Biomechanics and Bioengineering, Compiègne, France"
+    },
+    {
+      "name": "Avramovic, Gordana",
+      "affiliation": "Department of Infectious Diseases, Catherine McAuley Education and Research Centre, Mater Misericordiae University Hospital, Dublin, Ireland"
+    },
+    {
+      "name": "Lambert, John Shearer",
+      "affiliation": "Department of Infectious Diseases, Catherine McAuley Education and Research Centre, Mater Misericordiae University Hospital, Dublin, Ireland"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "version": "2.0.0",
+  "keywords": [
+    "Lyme disease",
+    "tick-borne infections",
+    "treatment response",
+    "feature selection stability",
+    "nested cross-validation",
+    "regression to the mean"
+  ]
+}
