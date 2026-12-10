@@ -2,7 +2,7 @@
 
 **Teresa Ciavattini, Marc Shawky, Séverine Padiolleau-Lefèvre, Florian De Vuyst, Gordana Avramovic, John Shearer Lambert**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25067861.svg)](https://doi.org/10.5281/zenodo.25067861)
 
 Code and anonymised data for the article *Baseline predictors of treatment response in tick-borne illness: a stability-aware machine learning analysis*. Version 2.0 is the current version of the code; version 1.0 is the earlier release.
 
@@ -179,7 +179,7 @@ If you use this repository, please cite the article and the archived version of 
 
 > Ciavattini T, Shawky M, Padiolleau-Lefèvre S, De Vuyst F, Avramovic G, Lambert JS. *Baseline predictors of treatment response in tick-borne illness: a stability-aware machine learning analysis.*
 
-> Ciavattini T et al. Stable-MultiMethod-Features-TBI, version 2.0. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+> Ciavattini T et al. Stable-MultiMethod-Features-TBI, version 2.0. Zenodo. https://doi.org/10.5281/zenodo.25067861
 
 ---
 
